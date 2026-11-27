@@ -1,0 +1,196 @@
+@import "tailwindcss";
+@source "../src";
+
+/* ───────────────────────── Design tokens (light only) ───────────────────────── */
+@theme {
+  --font-sans: "Inter Variable", "Noto Sans Armenian", ui-sans-serif, system-ui, sans-serif;
+
+  /* surfaces */
+  --color-canvas: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-subtle: #f3f4f6;
+  --color-hover: #f9fafb;
+  --color-line: #e5e7eb;
+  --color-line-strong: #d0d5dd;
+
+  /* text */
+  --color-fg: #171923;
+  --color-fg-muted: #667085;
+  --color-fg-faint: #98a2b3;
+
+  /* accent — professional blue */
+  --color-brand-50: #eef2fd;
+  --color-brand-100: #dce5fb;
+  --color-brand-200: #b9cbf7;
+  --color-brand-300: #8eaaf2;
+  --color-brand-500: #3563e9;
+  --color-brand-600: #2a52cc;
+  --color-brand-700: #2443a6;
+
+  --shadow-xs: 0 1px 2px 0 rgb(16 24 40 / 0.05);
+  --shadow-card: 0 1px 2px 0 rgb(16 24 40 / 0.04), 0 1px 3px 0 rgb(16 24 40 / 0.03);
+  --shadow-pop: 0 12px 32px -8px rgb(16 24 40 / 0.14), 0 4px 8px -4px rgb(16 24 40 / 0.06);
+}
+
+:root {
+  color-scheme: light;
+  --sidebar-w: 0px;
+  --bottom-offset: 0px;
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-fg);
+}
+
+body {
+  font-size: 14px;
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+::selection {
+  background: rgb(53 99 233 / 0.16);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+}
+
+/* ───────────────────────── Components ───────────────────────── */
+@layer components {
+  /* surfaces */
+  .card {
+    @apply rounded-xl border border-line bg-surface shadow-card;
+  }
+  .card-hover {
+    @apply transition-[border-color,box-shadow] hover:border-line-strong hover:shadow-[0_2px_6px_-1px_rgb(16_24_40/0.08)];
+  }
+
+  /* forms — every control is 36px tall, 8px radius */
+  .label {
+    @apply mb-1.5 block text-[13px] font-medium text-fg;
+  }
+  .input {
+    @apply block min-h-9 w-full rounded-lg border border-line bg-surface px-3 py-[7px] text-sm leading-5 text-fg shadow-xs outline-none transition placeholder:text-fg-faint hover:border-line-strong focus:border-brand-500 focus:ring-[3px] focus:ring-brand-500/15 disabled:cursor-not-allowed disabled:bg-subtle disabled:text-fg-muted;
+  }
+  .input-error {
+    @apply border-red-400 hover:border-red-400 focus:border-red-500 focus:ring-red-500/15;
+  }
+  .field-error {
+    @apply mt-1.5 text-[12.5px] text-red-600;
+  }
+  .hint {
+    @apply mt-1.5 text-[12.5px] text-fg-muted;
+  }
+
+  /* buttons */
+  .btn {
+    @apply inline-flex h-9 shrink-0 items-center justify-center gap-2 rounded-lg px-3.5 text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-brand-500 text-white shadow-xs hover:bg-brand-600 active:bg-brand-700;
+  }
+  .btn-secondary {
+    @apply border border-line bg-surface text-fg shadow-xs hover:border-line-strong hover:bg-hover;
+  }
+  .btn-ghost {
+    @apply text-fg-muted hover:bg-subtle hover:text-fg;
+  }
+  .btn-danger {
+    @apply border border-red-200 bg-surface text-red-600 shadow-xs hover:border-red-300 hover:bg-red-50;
+  }
+  .btn-danger-solid {
+    @apply bg-red-600 text-white shadow-xs hover:bg-red-700;
+  }
+  .btn-sm {
+    @apply h-8 rounded-md px-3 text-[13px];
+  }
+  .icon-btn {
+    @apply inline-flex size-8 shrink-0 items-center justify-center rounded-md text-fg-muted transition-colors hover:bg-subtle hover:text-fg disabled:pointer-events-none disabled:opacity-40;
+  }
+
+  /* text */
+  .eyebrow {
+    @apply text-[12px] font-medium text-fg-muted;
+  }
+  .section-title {
+    @apply text-[11.5px] font-semibold tracking-[0.06em] text-fg-muted uppercase;
+  }
+  .link {
+    @apply font-medium text-brand-600 hover:text-brand-700 hover:underline hover:underline-offset-2;
+  }
+  .kbd {
+    @apply rounded border border-line bg-subtle px-1.5 py-0.5 font-mono text-[11px] text-fg-muted;
+  }
+
+  /* loading */
+  .skeleton {
+    @apply animate-pulse rounded-md bg-subtle;
+  }
+
+  /* tables */
+  .table-head {
+    @apply border-b border-line bg-hover text-left text-[12px] font-medium text-fg-muted;
+  }
+  .table-row {
+    @apply transition-colors hover:bg-hover;
+  }
+
+  /* menus & popovers */
+  .menu {
+    @apply absolute z-40 mt-1.5 min-w-52 rounded-lg border border-line bg-surface p-1 shadow-pop;
+  }
+  .menu-item {
+    @apply flex w-full items-center gap-2.5 rounded-md px-2.5 py-2 text-left text-[13.5px] text-fg hover:bg-subtle disabled:pointer-events-none disabled:opacity-40 [&>svg]:size-4 [&>svg]:text-fg-muted;
+  }
+  .menu-sep {
+    @apply my-1 h-px bg-line;
+  }
+
+  /* tooltip: <span class="tip" data-tip="…"> */
+  .tip {
+    @apply relative;
+  }
+  .tip::after {
+    @apply pointer-events-none absolute top-full left-1/2 z-50 mt-1.5 -translate-x-1/2 rounded-md bg-fg px-2 py-1 text-[12px] font-medium whitespace-nowrap text-white opacity-0 transition-opacity;
+    content: attr(data-tip);
+  }
+  .tip:hover::after,
+  .tip:focus-visible::after {
+    @apply opacity-100;
+  }
+}
+
+@layer components {
+  /* native controls (same layer as .input so these win on specificity) */
+  input[type="date"]::-webkit-calendar-picker-indicator,
+  input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+    opacity: 0.55;
+    cursor: pointer;
+  }
+  select.input {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23667085' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.65rem center;
+    padding-right: 2.25rem;
+  }
+  textarea.input {
+    min-height: 5.5rem;
+  }
+  input[type="search"]::-webkit-search-cancel-button {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .tip.tip-r::after {
+    @apply top-1/2 left-full mt-0 ml-2.5 translate-x-0 -translate-y-1/2;
+  }
+}

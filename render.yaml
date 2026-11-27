@@ -1,0 +1,43 @@
+# Render Blueprint: one web service (API + built React app) and one PostgreSQL database.
+# Render dashboard → New → Blueprint → pick the repository, then fill in the values marked sync: false.
+#
+# The database name is deliberately different from the earlier Next.js version's (academy-lessons-db),
+# so this Blueprint can never attach to, or change, that database.
+# Plans match the earlier setup: always-on web service (reminders go out on time) and a paid database
+# (Render's free databases are time-limited). Change them here if you decide otherwise.
+databases:
+  - name: academy-lesson-assistant-db
+    plan: basic-256mb
+    databaseName: academy_lesson_assistant
+
+services:
+  - type: web
+    name: academy-lesson-assistant
+    runtime: node
+    plan: starter
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: academy-lesson-assistant-db
+          property: connectionString
+      # First administrator, created on the first start only.
+      - key: ADMIN_NAME
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ACADEMY_NAME
+        sync: false
+      # APP_URL is optional on Render: the service's own https://…onrender.com address is used automatically.
+      # Add APP_URL in the Environment tab only if you connect a custom domain.
+      # SMTP settings (SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, EMAIL_FROM) are added later
+      # in the Environment tab; until then emails are logged, never sent, and shown as "Logged (dev mode)".

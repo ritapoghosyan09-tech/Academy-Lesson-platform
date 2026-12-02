@@ -3,18 +3,22 @@
 #
 # The database name is deliberately different from the earlier Next.js version's (academy-lessons-db),
 # so this Blueprint can never attach to, or change, that database.
-# Plans match the earlier setup: always-on web service (reminders go out on time) and a paid database
-# (Render's free databases are time-limited). Change them here if you decide otherwise.
+# Free plans (no card needed). Limits to know about:
+# - The free web service sleeps after 15 minutes without visitors and takes about a minute to wake up;
+#   reminders that fall due while it sleeps are sent when it next wakes.
+# - A free Render database expires 30 days after creation (14 more days to upgrade before deletion),
+#   and an account can have only one free database at a time.
+# To upgrade later: plan: starter for the web service and plan: basic-256mb for the database.
 databases:
   - name: academy-lesson-assistant-db
-    plan: basic-256mb
+    plan: free
     databaseName: academy_lesson_assistant
 
 services:
   - type: web
     name: academy-lesson-assistant
     runtime: node
-    plan: starter
+    plan: free
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health

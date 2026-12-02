@@ -5,8 +5,8 @@ Everything happens in the browser: GitHub's website and the Render dashboard. Yo
 ## What gets created
 | Render resource | Name | Plan |
 |---|---|---|
-| PostgreSQL database (new, empty) | `academy-lesson-assistant-db` | basic-256mb |
-| Web service | `academy-lesson-assistant` | starter (always on, so reminders go out on time) |
+| PostgreSQL database (new, empty) | `academy-lesson-assistant-db` | free (expires 30 days after creation; upgrade or move it before then) |
+| Web service | `academy-lesson-assistant` | free (sleeps after 15 minutes without visitors) |
 
 The database name is different from the earlier version's (`academy-lessons-db`), so that database is never touched.
 

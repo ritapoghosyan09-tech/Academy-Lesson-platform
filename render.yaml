@@ -1,19 +1,10 @@
-# Render Blueprint: one web service (API + built React app) and one PostgreSQL database.
-# Render dashboard → New → Blueprint → pick the repository, then fill in the values marked sync: false.
+# Render Blueprint: one free web service (API + built React app).
+# The PostgreSQL database is a free Neon database (neon.com), because a Render account can only have one
+# free Render database and the free one expires after 30 days. Paste its connection string as DATABASE_URL.
 #
-# The database name is deliberately different from the earlier Next.js version's (academy-lessons-db),
-# so this Blueprint can never attach to, or change, that database.
-# Free plans (no card needed). Limits to know about:
-# - The free web service sleeps after 15 minutes without visitors and takes about a minute to wake up;
-#   reminders that fall due while it sleeps are sent when it next wakes.
-# - A free Render database expires 30 days after creation (14 more days to upgrade before deletion),
-#   and an account can have only one free database at a time.
-# To upgrade later: plan: starter for the web service and plan: basic-256mb for the database.
-databases:
-  - name: academy-lesson-assistant-db
-    plan: free
-    databaseName: academy_lesson_assistant
-
+# Render dashboard → New → Blueprint → pick the repository, then fill in the values marked sync: false.
+# Free web service: sleeps after 15 minutes without visitors and takes about a minute to wake up;
+# reminders that fall due while it sleeps are sent when it next wakes. Upgrade later with plan: starter.
 services:
   - type: web
     name: academy-lesson-assistant
@@ -28,10 +19,10 @@ services:
         value: production
       - key: NODE_VERSION
         value: "22"
+      # Neon connection string, e.g. postgresql://USER:PASSWORD@ep-xxxx.REGION.aws.neon.tech/neondb?sslmode=require
+      # It must be a new, empty database: the app refuses to touch a database holding another app's tables.
       - key: DATABASE_URL
-        fromDatabase:
-          name: academy-lesson-assistant-db
-          property: connectionString
+        sync: false
       # First administrator, created on the first start only.
       - key: ADMIN_NAME
         sync: false
@@ -42,6 +33,5 @@ services:
       - key: ACADEMY_NAME
         sync: false
       # APP_URL is optional on Render: the service's own https://…onrender.com address is used automatically.
-      # Add APP_URL in the Environment tab only if you connect a custom domain.
       # SMTP settings (SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS, EMAIL_FROM) are added later
       # in the Environment tab; until then emails are logged, never sent, and shown as "Logged (dev mode)".

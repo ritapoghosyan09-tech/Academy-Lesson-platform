@@ -144,8 +144,8 @@ Browser checks for every page at desktop and phone sizes, plus the main flows, a
 ## Deploy on Render (browser only)
 
 The step-by-step checklist is in [`DEPLOY.md`](DEPLOY.md). In short, `render.yaml` creates:
-- **One web service:** the API plus the built app, on the *starter* plan.
-- **One new PostgreSQL database:** `academy-lesson-assistant-db`, on the *basic-256mb* plan.
+- **One web service:** the API plus the built app, on the *free* plan.
+- **The database:** a free Neon PostgreSQL database, whose connection string you paste as `DATABASE_URL`.
 
 The first start runs the migrations, creates the first admin from `ADMIN_*`, and creates Academy 2.4. Nothing else is inserted.
 
